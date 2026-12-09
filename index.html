@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb"><title>Новое время · MAX</title>
+  <link rel="stylesheet" href="/app.css"><script src="https://st.max.ru/js/max-web-app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="/app" aria-label="Новое время"><span class="brand-mark">НВ</span><span><b>Новое время</b><small>Домашний сервис</small></span></a><span id="modeBadge" class="mode-badge">Локальная демонстрация</span></header>
+    <main>
+      <section class="hero"><div><p class="eyebrow">СЕРВИС ВАШЕГО ДОМА</p><h1 id="greeting">Здравствуйте</h1><p id="addressLine" class="muted">Тестовый контур · изменения не сохраняются после остановки процесса</p></div><div class="hero-icon">⌂</div></section>
+      <div class="test-banner"><span class="pulse"></span><div><b>Тестовый режим</b><p>Все данные вымышлены и хранятся только в памяти. MAX и облачная база не используются.</p></div></div>
+      <section id="roleSelect" class="panel role-panel"><div class="section-title"><div><h2>Проверить роль</h2><p>Выберите преднастроенный тестовый аккаунт</p></div></div><select id="userSelect" aria-label="Тестовая роль"></select></section>
+      <nav class="tabs" aria-label="Разделы"><button class="tab active" data-view="home">Обзор</button><button class="tab" data-view="requests">Заявки</button><button class="tab" data-view="create">Создать заявку</button><button class="tab" data-view="help">Помощь</button></nav>
+      <section id="view-home" class="view"><div class="stats"><article class="stat-card"><span class="stat-icon blue">▣</span><small>Активные заявки</small><strong id="activeCount">0</strong></article><article class="stat-card"><span class="stat-icon teal">⌂</span><small>Ваша роль</small><strong id="roleName">—</strong></article></div><div class="panel"><div class="section-title"><div><h2>Быстрые действия</h2><p>Основные возможности тестового интерфейса</p></div></div><div class="quick-grid"><button class="quick-action" data-view="create"><span>＋</span><b>Создать заявку</b><small>Жилец</small></button><button class="quick-action" data-view="requests"><span>▤</span><b>Мои заявки</b><small>По доступной роли</small></button><button class="quick-action" data-view="help"><span>ⓘ</span><b>Помощь</b><small>Команды и режим</small></button></div></div><div id="roleTools" class="panel"></div><section class="panel chat-panel"><div class="section-title"><div><h2>Тест команд бота</h2><p>Локальный mock MAX: реальные сообщения не отправляются</p></div></div><div id="chatLog" class="chat-log" aria-live="polite"></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="/start, /profile, /requests…" maxlength="300"><button class="primary small">Отправить</button></form><div class="command-row"><button data-command="/start">/start</button><button data-command="/help">/help</button><button data-command="/menu">/menu</button><button data-command="/requests">/requests</button><button data-command="/cancel">/cancel</button></div></section></section>
+      <section id="view-requests" class="view hidden"><div class="section-title page-heading"><div><p class="eyebrow">УПРАВЛЕНИЕ ОБРАЩЕНИЯМИ</p><h2>Заявки</h2><p>Список ограничен доступом выбранной тестовой роли.</p></div><button class="primary" data-view="create">＋ Новая заявка</button></div><div id="requestList" class="request-list"></div></section>
+      <section id="view-create" class="view hidden"><div class="panel form-panel"><p class="eyebrow">НОВОЕ ОБРАЩЕНИЕ</p><h2>Создать заявку</h2><p class="muted">Форма работает только для вымышленного тестового жильца.</p><form id="requestForm"><label>Категория<select name="category"><option>Сантехник</option><option>Электрик</option><option>Авария</option></select></label><label>Контактный телефон<input name="phone" value="+79990000101" placeholder="+7XXXXXXXXXX" required pattern="\+7[0-9]{10}"></label><label>Описание проблемы<textarea name="description" placeholder="Кратко опишите проблему" maxlength="2000" required></textarea></label><div class="form-note">Адрес берётся из тестового профиля: <b id="formAddress"></b></div><p id="formError" class="error hidden"></p><button class="primary">Сохранить тестовую заявку</button></form></div></section>
+      <section id="view-help" class="view hidden"><div class="panel"><p class="eyebrow">СПРАВКА</p><h2>Как тестировать</h2><div class="help-list"><p><b>Жилец:</b> профиль, команды и создание тестовых заявок.</p><p><b>Сотрудник:</b> видит только назначенные ему заявки и может пройти статусы «Принята → В работе → Выполнена».</p><p><b>Диспетчер:</b> видит тестовые обращения, назначает сотрудника и контролирует статусы.</p><p><b>Администратор:</b> видит сводку и список тестовых сотрудников.</p><p><b>Главный администратор:</b> отдельная тестовая роль для проверки меню.</p><p class="warning-text">Локальные тестовые роли не являются реальными полномочиями и недоступны в production.</p></div></div></section>
+      <div id="toast" class="toast" role="status"></div>
+    </main>
+    <footer>MAX Bot · локальная демонстрация · без Supabase</footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Secrets are never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+# Local runtime/build output
+node_modules/
+dist/
+logs/
+*.log
